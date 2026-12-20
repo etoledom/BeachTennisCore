@@ -1,6 +1,6 @@
 import Foundation
 
-public struct MatchesDay: Codable, Hashable {
+public struct MatchesDay: Codable, Sendable, Hashable {
     public let id: Int
     public let day: Date
     public let dayDisplay: String
@@ -14,7 +14,7 @@ public struct MatchesDay: Codable, Hashable {
     }
 }
 
-public struct Matches: Codable {
+public struct Matches: Codable, Sendable {
     public let day: Date
     public let dayDisplay: String
     public let courts: [CourtMatches]
@@ -26,7 +26,7 @@ public struct Matches: Codable {
     }
 }
 
-public struct CourtMatches: Codable {
+public struct CourtMatches: Codable, Sendable {
     public let courtName: String
     public let matches: [ScheduledMatch]
 
@@ -36,7 +36,7 @@ public struct CourtMatches: Codable {
     }
 }
 
-public struct ScheduledMatch: Codable {
+public struct ScheduledMatch: Codable, Sendable {
     public let schedule: String // "Starting at 9:00",
     public let categoryCode: String // "WD" "MD", "WDCD" "MDCD" //  "WD - Main Draw"  (category code - classification)
     public let categoryDisplay: String // "Women's Doubles" / "Men's Doubles"

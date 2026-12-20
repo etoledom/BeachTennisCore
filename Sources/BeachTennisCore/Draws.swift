@@ -1,8 +1,52 @@
 public struct DrawAvailable: Codable, Sendable {
     public let isAvailable: Bool
+    /// Whether the event has a knock-out draw (`GET tournaments/:key/draw`). Nil when unknown.
+    public let hasKnockout: Bool?
+    /// Whether the event has a round-robin group stage (`GET tournaments/:key/draw/groups`).
+    /// Nil when unknown.
+    public let hasGroups: Bool?
 
-    public init(isAvailable: Bool) {
+    public init(isAvailable: Bool, hasKnockout: Bool? = nil, hasGroups: Bool? = nil) {
         self.isAvailable = isAvailable
+        self.hasKnockout = hasKnockout
+        self.hasGroups = hasGroups
+    }
+}
+
+/// A group of a round-robin stage, e.g. "Group A".
+public struct DrawGroup: Codable, Sendable {
+    public let name: String
+    /// Teams in ITF's ranking order, first place first.
+    public let standings: [GroupStanding]
+    /// Every match of the group once.
+    public let matches: [DrawMatch]
+
+    public init(name: String, standings: [GroupStanding], matches: [DrawMatch]) {
+        self.name = name
+        self.standings = standings
+        self.matches = matches
+    }
+}
+
+public struct GroupStanding: Codable, Sendable {
+    public let players: [Player?]
+    public let seeding: Int?
+    public let matchesPlayed: Int
+    public let matchesWon: Int
+    public let setsWon: Int
+    public let setsLost: Int
+    public let gamesWon: Int
+    public let gamesLost: Int
+
+    public init(players: [Player?], seeding: Int?, matchesPlayed: Int, matchesWon: Int, setsWon: Int, setsLost: Int, gamesWon: Int, gamesLost: Int) {
+        self.players = players
+        self.seeding = seeding
+        self.matchesPlayed = matchesPlayed
+        self.matchesWon = matchesWon
+        self.setsWon = setsWon
+        self.setsLost = setsLost
+        self.gamesWon = gamesWon
+        self.gamesLost = gamesLost
     }
 }
 
