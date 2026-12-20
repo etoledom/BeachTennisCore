@@ -5,9 +5,27 @@ public struct DrawAvailable: Codable, Sendable {
     /// Whether the event has a round-robin group stage (`GET tournaments/:key/draw/groups`).
     /// Nil when unknown.
     public let hasGroups: Bool?
+    /// The genders that have a draw, and which ones each has. A gender missing here has no draw
+    /// (e.g. a men-only event). Nil when unknown: then assume both genders, as before.
+    public let genders: [GenderDraws]?
 
-    public init(isAvailable: Bool, hasKnockout: Bool? = nil, hasGroups: Bool? = nil) {
+    public init(isAvailable: Bool, hasKnockout: Bool? = nil, hasGroups: Bool? = nil, genders: [GenderDraws]? = nil) {
         self.isAvailable = isAvailable
+        self.hasKnockout = hasKnockout
+        self.hasGroups = hasGroups
+        self.genders = genders
+    }
+}
+
+/// The draws of one gender of an event.
+public struct GenderDraws: Codable, Sendable, Equatable {
+    /// "M" or "W", as the `gender` parameter of the draw requests.
+    public let gender: String
+    public let hasKnockout: Bool
+    public let hasGroups: Bool
+
+    public init(gender: String, hasKnockout: Bool, hasGroups: Bool) {
+        self.gender = gender
         self.hasKnockout = hasKnockout
         self.hasGroups = hasGroups
     }
