@@ -8,12 +8,18 @@ public struct DrawAvailable: Codable, Sendable {
     /// The genders that have a draw, and which ones each has. A gender missing here has no draw
     /// (e.g. a men-only event). Nil when unknown: then assume both genders, as before.
     public let genders: [GenderDraws]?
+    /// A team event between nations (e.g. the World Cup): its draw is `GET
+    /// tournaments/:key/draw/teams`, and `isAvailable` is false so apps that don't know team
+    /// events hide the draw. `hasKnockout` and `hasGroups` tell the parts of its main draw.
+    /// Nil or false for other events.
+    public let isTeamEvent: Bool?
 
-    public init(isAvailable: Bool, hasKnockout: Bool? = nil, hasGroups: Bool? = nil, genders: [GenderDraws]? = nil) {
+    public init(isAvailable: Bool, hasKnockout: Bool? = nil, hasGroups: Bool? = nil, genders: [GenderDraws]? = nil, isTeamEvent: Bool? = nil) {
         self.isAvailable = isAvailable
         self.hasKnockout = hasKnockout
         self.hasGroups = hasGroups
         self.genders = genders
+        self.isTeamEvent = isTeamEvent
     }
 }
 
